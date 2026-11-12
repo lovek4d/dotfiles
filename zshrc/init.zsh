@@ -41,7 +41,6 @@ source $HOME/dev/dotfiles/zshrc/codex.zsh
 source $HOME/dev/dotfiles/zshrc/vim.zsh
 source $HOME/dev/dotfiles/zshrc/ssh.zsh
 source $HOME/dev/dotfiles/zshrc/docker.zsh
-source $HOME/dev/dotfiles/zshrc/whisper.zsh
 source $HOME/dev/dotfiles/zshrc/bootstrap.zsh
 
 # machine-local extensions (gitignored — add .zsh files to zshrc/local/)
@@ -99,7 +98,6 @@ zshrc aliases:
     tm     tmux aliases
     ts     tailscale aliases
     v      vim aliases
-    w      whisper aliases
 EOF
 }
 

@@ -8,7 +8,7 @@ Zsh dotfiles for macOS and Ubuntu. Sourced via `source $HOME/dev/dotfiles/zshrc/
 
 ## Structure
 
-- `zshrc/platform.zsh` — platform abstractions: detection (`__is_macos`/`__is_linux`), clipboard (`clipcopy`/`clippaste`), notification (`__notify`), wake-lock (`__keep_awake`), key injection (`__press_enter`), path resolution (`__first_file`), config symlinks (`__link_config`). Also sourced by `scripts/whisper/record.sh` under bash — keep bash-parseable
+- `zshrc/platform.zsh` — platform abstractions: detection (`__is_macos`/`__is_linux`), clipboard (`clipcopy`/`clippaste`), notification (`__notify`), wake-lock (`__keep_awake`), key injection (`__press_enter`), path resolution (`__first_file`), config symlinks (`__link_config`)
 - `zshrc/pick.zsh` — `__fzf` + `__pick`, the one selection seam every domain module uses
 - `zshrc/init.zsh` — entrypoint; sources platform.zsh first, sets up completions, sources all other zshrc files, defines general aliases, loads zsh plugins
 - `zshrc/bootstrap.zsh` — machine bootstrap (`zinit`) and agent setup (`ainit`)

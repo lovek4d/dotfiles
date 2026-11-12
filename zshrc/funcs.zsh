@@ -63,12 +63,16 @@ denter() {
   [[ -z "$1" ]] && echo "usage: denter <minutes>" && return 1
   local secs=$(( $1 * 60 ))
   local awake_pid; awake_pid="$(__keep_awake "$secs")"
-  while (( secs > 0 )); do
-    printf "\rdenter in %d:%02d " $(( secs / 60 )) $(( secs % 60 ))
-    sleep 1
-    (( secs-- ))
-  done
-  printf "\rdenter now!          \n"
-  [[ -n "$awake_pid" ]] && kill "$awake_pid" 2>/dev/null
+  # always: Ctrl+C during the countdown releases the wake-lock too
+  {
+    while (( secs > 0 )); do
+      printf "\rdenter in %d:%02d " $(( secs / 60 )) $(( secs % 60 ))
+      sleep 1
+      (( secs-- ))
+    done
+    printf "\rdenter now!          \n"
+  } always {
+    [[ -n "$awake_pid" ]] && kill "$awake_pid" 2>/dev/null
+  }
   __press_enter
 }

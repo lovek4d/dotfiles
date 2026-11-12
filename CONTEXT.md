@@ -12,10 +12,6 @@ _Avoid_: Claude worktree, Codex worktree
 Bringing a fresh local development machine up to the baseline expected by these dotfiles.
 _Avoid_: setup, install script
 
-**Whisper transcription**:
-Capturing local speech, transcribing it with whisper-cli, and delivering the resulting text to the active workflow.
-_Avoid_: Hammerspoon transcription
-
 **Picker**:
 The shared selection step every domain module reaches for — a list on stdin, an fzf prompt, one chosen line out. Lives in `zshrc/pick.zsh` as `__pick`.
 _Avoid_: fzf helper, selector, chooser
