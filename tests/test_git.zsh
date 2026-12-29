@@ -244,11 +244,20 @@ test_ginit_points_git_at_gh_when_logged_in() {
   assert_called "gh auth setup-git"
 }
 
-test_ginit_skips_gh_setup_when_logged_out() {
+test_ginit_logs_in_to_github_when_logged_out() {
+  stub git "Someone"
+  stub_fn gh '[[ "$*" != "auth status" ]]'
+  load git
+  ginit >/dev/null
+  assert_called "gh auth login"
+  assert_called "gh auth setup-git"
+}
+
+test_ginit_skips_gh_setup_when_login_fails() {
   stub git "Someone"; stub gh; stub_rc gh 1
   load git
   ginit >/dev/null
-  assert_called "gh auth status"
+  assert_err $?
   assert_not_called "gh auth setup-git"
 }
 

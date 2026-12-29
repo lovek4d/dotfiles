@@ -61,7 +61,8 @@ zinit() {
   if __is_macos; then
     # rsync: macOS ships openrsync, which silently ignores --filter merge
     # rules (tspull needs real GNU rsync for .gitignore-aware excludes)
-    _zinit_macos "${pkgs[@]}" nvm colima docker starship tailscale fd rsync
+    __ensure_xcode || return 1
+    _zinit_macos "${pkgs[@]}" nvm colima docker docker-compose starship tailscale fd rsync
   elif __is_linux; then
     _zinit_linux "${pkgs[@]}" zsh curl xclip docker.io fd-find
   else
@@ -97,20 +98,38 @@ zinit() {
 
   echo "=== done ==="
   echo "run 'ainit' for Claude settings and optional agent skills/plugins"
+  echo "run 'tsinit' to start tailscale and join your tailnet"
   source ~/.zshrc
+}
+
+## xcode tools present and, for a full Xcode.app, its license accepted — brew
+## refuses to install or manage services until it is
+__ensure_xcode() {
+  if ! xcode-select -p >/dev/null 2>&1; then
+    echo "=== xcode command line tools ==="
+    xcode-select --install
+    echo "re-run zinit after xcode tools finish installing"
+    return 1
+  fi
+  if [[ "$(xcode-select -p)" == *.app/* ]] && ! xcodebuild -license check &>/dev/null; then
+    echo "=== accepting xcode license ==="
+    sudo xcodebuild -license accept
+  fi
+}
+
+## point docker at Homebrew's CLI plugins, so `docker compose` resolves
+__docker_use_brew_plugins() {
+  local config="$HOME/.docker/config.json" dir="$_BREW_PFX/lib/docker/cli-plugins" updated
+  mkdir -p "${config:h}"
+  [[ -s "$config" ]] || echo '{}' > "$config"
+  updated=$(jq --arg dir "$dir" \
+    '.cliPluginsExtraDirs = ((.cliPluginsExtraDirs // []) - [$dir] + [$dir])' "$config") || return 1
+  print -r -- "$updated" > "$config"
 }
 
 _zinit_macos() {
   # brew asks before installing anything that pulls in dependencies
   local -x HOMEBREW_NO_ASK=1
-
-  # xcode command line tools
-  if ! xcode-select -p >/dev/null 2>&1; then
-    echo "=== xcode command line tools ==="
-    xcode-select --install
-    echo "re-run zinit after xcode tools finish installing"
-    return 0
-  fi
 
   # homebrew
   if ! command -v brew >/dev/null 2>&1; then
@@ -165,6 +184,8 @@ _zinit_macos() {
     echo "=== ~/.zshenv: adding Homebrew to PATH for ssh/mosh ==="
     echo "$zshenv_line" >> ~/.zshenv
   fi
+
+  __docker_use_brew_plugins && echo "docker uses Homebrew's CLI plugins"
 
   brew services start colima &>/dev/null && echo "colima registered as startup service" || echo "colima service registration failed"
 

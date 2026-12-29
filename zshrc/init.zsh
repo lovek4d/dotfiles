@@ -62,9 +62,10 @@ zshrc aliases:
     ji       zoxide interactive
     mkcd     mkdir + cd
   dotfiles
-    zinit  install/upgrade all deps
-    ainit  agent settings + optional skills/plugins
-    zpl    git pull dotfiles + source
+    zinit   install/upgrade all deps
+    ainit   agent settings + optional skills/plugins
+    tsinit  start tailscale + join tailnet
+    zpl     git pull dotfiles + source
   zshrc
     zsrc   source .zshrc
     zup    zvim + zsrc

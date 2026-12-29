@@ -38,16 +38,20 @@ tsinit() {
   if __is_macos; then
     # tailscaled needs root for TUN device on macOS
     brew services stop tailscale 2>/dev/null
-    sudo brew services start tailscale 2>/dev/null
+    sudo brew services start tailscale || return 1
     echo "waiting for tailscaled..."
+    # --json succeeds once the daemon answers; plain status also fails while
+    # logged out
     local i=0
-    while ! tailscale status &>/dev/null && (( i++ < 10 )); do sleep 1; done
-    tailscale up
-    echo "tailscale connected"
+    until tailscale status --json &>/dev/null; do
+      (( i++ < 10 )) || { echo "tsinit: tailscaled did not start" >&2; return 1; }
+      sleep 1
+    done
+    tailscale up || return 1
   else
-    sudo tailscale up
-    echo "tailscale connected"
+    sudo tailscale up || return 1
   fi
+  echo "tailscale connected"
 }
 
 ## switch tailnet/account (inline or fzf pick). The list's current entry

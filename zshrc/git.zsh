@@ -96,11 +96,10 @@ ginit() {
   fi
   # HTTPS GitHub remotes authenticate through gh's token. The default
   # osxkeychain helper can't unlock over ssh/mosh and falls back to a prompt.
-  if gh auth status >/dev/null 2>&1; then
-    gh auth setup-git && echo "git uses gh for github.com credentials"
-  else
-    echo "run 'gh auth login', then 'ginit' again, so git uses gh for github.com credentials"
+  if ! gh auth status >/dev/null 2>&1; then
+    gh auth login --hostname github.com --git-protocol https --web || return 1
   fi
+  gh auth setup-git && echo "git uses gh for github.com credentials"
 }
 
 # core
@@ -187,7 +186,7 @@ git aliases:
     gws    cd to worktree (fzf)
     gwsm   cd to main worktree
   setup
-    ginit  set git user.name + user.email
+    ginit  set git user.name + user.email, log in to GitHub
 EOF
 }
 alias ga='git add'
