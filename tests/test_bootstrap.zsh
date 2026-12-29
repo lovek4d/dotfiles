@@ -41,6 +41,19 @@ test_zinit_stops_while_xcode_tools_install() {
   assert_not_called "ginit"
 }
 
+# brew
+
+test_brew_installed_formula_follows_aliases() {
+  load bootstrap
+  local _BREW_PFX="$(mktemp -d)"
+  mkdir -p "$_BREW_PFX/opt" "$_BREW_PFX/Cellar/python@3.15/3.15.3"
+  ln -s ../Cellar/python@3.15/3.15.3 "$_BREW_PFX/opt/python3"
+  assert_eq "python@3.15" "$(__brew_installed_formula python3)"
+  __brew_installed_formula jq
+  assert_err $?
+  rm -rf "$_BREW_PFX"
+}
+
 # docker
 
 test_docker_plugins_merge_into_existing_config() {

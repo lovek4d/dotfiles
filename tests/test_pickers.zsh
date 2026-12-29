@@ -173,7 +173,7 @@ test_tssh_unknown_device_does_not_connect() {
 
 test_tmosh_connects_to_a_named_device_by_name() {
   stub_fn tailscale 'case "$1" in status) print -rl -- "HEADER" "100.1.1.1 laptop" "100.2.2.2 nas" ;; esac'
-  stub mosh; stub fzf
+  stub ssh; stub mosh; stub fzf
   load tailscale
   tmosh nas
   assert_called "mosh --server=PATH=/opt/homebrew/bin:/usr/local/bin:\$PATH mosh-server nas"
@@ -182,7 +182,7 @@ test_tmosh_connects_to_a_named_device_by_name() {
 
 test_tmosh_picker_moshes_to_the_name_not_the_ip() {
   stub_fn tailscale 'case "$1" in status) print -rl -- "HEADER" "100.1.1.1 laptop" "100.2.2.2 nas" ;; esac'
-  stub mosh; stub fzf "100.2.2.2 nas"
+  stub ssh; stub mosh; stub fzf "100.2.2.2 nas"
   load tailscale
   tmosh
   assert_called "mosh-server nas"

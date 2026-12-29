@@ -127,6 +127,14 @@ __docker_use_brew_plugins() {
   print -r -- "$updated" > "$config"
 }
 
+## the installed formula behind a name, following aliases (python3 is
+## python@3.x) through brew's opt links; fails if not installed
+__brew_installed_formula() {
+  local link="$_BREW_PFX/opt/$1"
+  [[ -e "$link" ]] || return 1
+  print -r -- "${link:A:h:t}"
+}
+
 _zinit_macos() {
   # brew asks before installing anything that pulls in dependencies
   local -x HOMEBREW_NO_ASK=1
@@ -143,12 +151,11 @@ _zinit_macos() {
   _BREW_PFX=$(brew --prefix)
 
   echo "=== brew packages ==="
-  local pkg missing=() outdated=() installed outdated_list
-  installed=$(brew list --formula -1)
+  local pkg formula missing=() outdated=() outdated_list
   outdated_list=$(brew outdated --formula -1 2>/dev/null)
   for pkg in "$@"; do
-    if echo "$installed" | grep -qx "$pkg"; then
-      if echo "$outdated_list" | grep -qx "$pkg"; then
+    if formula=$(__brew_installed_formula "$pkg"); then
+      if echo "$outdated_list" | grep -qxF "$formula"; then
         outdated+=("$pkg")
       else
         echo "$pkg up to date"
