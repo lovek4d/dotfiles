@@ -101,6 +101,9 @@ zinit() {
 }
 
 _zinit_macos() {
+  # brew asks before installing anything that pulls in dependencies
+  local -x HOMEBREW_NO_ASK=1
+
   # xcode command line tools
   if ! xcode-select -p >/dev/null 2>&1; then
     echo "=== xcode command line tools ==="
@@ -112,7 +115,10 @@ _zinit_macos() {
   # homebrew
   if ! command -v brew >/dev/null 2>&1; then
     echo "=== installing homebrew ==="
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    # NONINTERACTIVE skips the installer's RETURN prompt but also its sudo
+    # password prompt, so cache sudo credentials first
+    sudo -v || return 1
+    NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     eval "$(/opt/homebrew/bin/brew shellenv)"
   fi
   _BREW_PFX=$(brew --prefix)
