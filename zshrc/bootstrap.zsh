@@ -170,7 +170,7 @@ _zinit_macos() {
 
   echo "=== brew casks ==="
   local cask
-  for cask in google-chrome visual-studio-code raycast scroll-reverser macparakeet; do
+  for cask in google-chrome visual-studio-code iterm2 raycast scroll-reverser mac-mouse-fix macparakeet; do
     if brew list --cask "$cask" &>/dev/null; then
       echo "$cask up to date"
     else
