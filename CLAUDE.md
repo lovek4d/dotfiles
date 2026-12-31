@@ -34,7 +34,7 @@ Zsh dotfiles for macOS and Ubuntu. Sourced via `source $HOME/dev/dotfiles/zshrc/
 
 - **Help functions as passthroughs**: `g`, `tm`, `ts`, `c`, `co`, `d`, `v`, `s`, `z` print help when called with no args, otherwise delegate to the underlying tool (e.g., `g log` → `git log`). Each domain's help text is the canonical alias reference.
 - **fzf pattern**: Functions that accept an optional argument use it directly if given, otherwise pipe a list into `__pick` (e.g., `gsw`, `tms`, `gdb`, `dlog`). Never call `__fzf` directly — `__pick` owns the empty/cancelled contract, returning non-zero so callers can `|| return 1`.
-- **Testing**: `tests/run.zsh`. Modules invoke external tools as a bare command word — that word is the seam. `stub git` shadows it with a recording function; assert with `assert_called`. Avoid `xargs` in module code: it spawns a new process, so stubs do not apply and tests hit the real binary.
+- **Testing**: `tests/run.zsh`. Modules invoke external tools as a bare command word — that word is the seam. `stub git` shadows it with a recording function; assert with `assert_called`. Avoid `xargs` in module code: it spawns a new process, so stubs do not apply and tests hit the real binary. Why: `docs/adr/2026-12-30-1625-command-seam.md`.
 - **`__git_default_branch()`**: Auto-detects `main` vs `master` — used by `gmm`, `gdm`, `gswm`.
 - **Platform abstraction**: Use `clipcopy`/`clippaste` instead of `pbcopy`/`pbpaste`, and `__notify` instead of `osascript`. Platform helpers live in `zshrc/platform.zsh`.
 - **Zoxide navigation**: `j`/`ji` for directory jumping (uses `--cmd j` to avoid conflict with `z` help function).
