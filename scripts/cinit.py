@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Point ~/.claude at this repo: settings, agent skills.
 
-The permission allowlist is data, not code — it lives in
-configs/claude-permissions.json.
+The permission lists are data, not code — they live in
+configs/claude-permissions.json. Its "retired" lists name the entries to take
+out of the live settings.
 """
 import json, os
 
@@ -44,8 +45,11 @@ with open(os.path.join(REPO, "configs/claude-permissions.json")) as f:
     configured = json.load(f)
 
 perms = settings.setdefault("permissions", {})
-merge_unique(perms.setdefault("allow", []), configured["allow"])
-merge_unique(perms.setdefault("deny", []), configured["deny"])
+for kind in ("allow", "deny"):
+    live = perms.setdefault(kind, [])
+    retired = configured["retired"][kind]
+    live[:] = [item for item in live if item not in retired]
+    merge_unique(live, configured[kind])
 
 with open(settings_path, "w") as f:
     json.dump(settings, f, indent=2)

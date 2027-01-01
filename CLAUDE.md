@@ -8,27 +8,11 @@ Zsh dotfiles for macOS and Ubuntu. Sourced via `source $HOME/dev/dotfiles/zshrc/
 
 ## Structure
 
-- `zshrc/platform.zsh` — platform abstractions: detection (`__is_macos`/`__is_linux`), clipboard (`clipcopy`/`clippaste`), notification (`__notify`), wake-lock (`__keep_awake`), key injection (`__press_enter`), path resolution (`__first_file`), config symlinks (`__link_config`)
-- `zshrc/pick.zsh` — `__fzf` + `__pick`, the one selection seam every domain module uses
-- `zshrc/init.zsh` — entrypoint; sources platform.zsh first, sets up completions, sources all other zshrc files, defines general aliases, loads zsh plugins
-- `zshrc/bootstrap.zsh` — machine bootstrap (`zinit`) and agent setup (`ainit`)
-- `zshrc/git.zsh` — git aliases and fzf-powered branch/stash/worktree helpers
-- `zshrc/tmux.zsh` — tmux aliases (`tm` prefix) and keybindings
-- `zshrc/agent-worktree.zsh` — shared Claude/Codex worktree + tmux workflow (`cgt`/`cogt`/`agtd`)
-- `zshrc/tailscale.zsh` — Tailscale aliases (`ts` prefix), fzf device pickers, and `tsinit` for auth
-- `zshrc/claude.zsh` — Claude Code aliases and `cinit`
-- `zshrc/codex.zsh` — Codex CLI aliases (`co` prefix)
-- `zshrc/vim.zsh` — vim config (sets `VIMINIT` to point at repo)
-- `zshrc/docker.zsh` — Docker aliases (`d` prefix), compose (`dc` prefix), fzf container/image pickers
-- `zshrc/ssh.zsh` — SSH passthrough (`s`), fzf host picker (`ss`), key bootstrap (`sinit`), agent auto-load
-- `zshrc/funcs.zsh` — misc utilities (`redact-json`, `pk`, `port`, `py_watch`, `denter`)
-- `zshrc/local/*.zsh` — machine-specific extensions (gitignored, not tracked)
-- `configs/AGENTS.md` — global Claude Code / agent rules (symlinked to `~/.claude/CLAUDE.md`)
-- `configs/claude-permissions.json` — Claude Code allow/deny lists, merged into `~/.claude/settings.json` by `cinit.py`
-- `tests/` — zsh test suite; `tests/run.zsh [filter]` runs it
-- `configs/agents/skills/*/SKILL.md` — hand-authored agent skills; `cinit` symlinks each into both `~/.claude/skills/` and `~/.codex/skills/` (npx-managed skills in `~/.agents/skills/` are left untouched)
-- `configs/tmux.conf` — tmux config (extended-keys, shift+enter support)
-- `configs/vimrc` — vim config (persistent undo)
+`zshrc/init.zsh` is the entrypoint, with a module per domain beside it. What the files don't say themselves:
+
+- `zshrc/local/*.zsh` — machine-specific extensions (gitignored, not tracked).
+- `configs/claude-permissions.json` — `cinit` merges it into `~/.claude/settings.json` and removes only the entries its `retired` lists name, so an entry dropped from `allow` or `deny` goes there too.
+- `configs/agents/skills/*/SKILL.md` — hand-authored agent skills; `cinit` symlinks each into both `~/.claude/skills/` and `~/.codex/skills/` (npx-managed skills in `~/.agents/skills/` are left untouched).
 
 ## Conventions
 
@@ -43,12 +27,6 @@ Zsh dotfiles for macOS and Ubuntu. Sourced via `source $HOME/dev/dotfiles/zshrc/
 
 - To update global Claude Code rules, edit `configs/AGENTS.md` — **never** edit `~/.claude/CLAUDE.md` directly (it is a symlink to this file).
 
-## Tool Preferences
-
-- Prefer the **Edit tool** over `sed` for file modifications.
-- Prefer the **Read tool** over `cat`/`head`/`tail` for reading files.
-- Prefer the **Write tool** over `echo`/`cat` redirection for creating files.
-
 ## Setup
 
-`zinit` bootstraps a new machine. On macOS: installs xcode tools, homebrew, brew packages (git, fzf, tmux, nvm, python, claude-code, colima, docker, docker-compose, zsh-autosuggestions, zsh-syntax-highlighting, zoxide, mosh). On Ubuntu: apt packages + nvm install script + claude-code via npm. Both ensure Node LTS/npm/npx through nvm. Run `ainit` separately for Claude settings and optional Claude/Codex skills/plugins.
+`zinit` bootstraps a new machine. Agent settings and skills are separate: run `ainit`.

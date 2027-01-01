@@ -1,13 +1,9 @@
 {
   "allow": [
-    "Bash(git diff:*)",
-    "Bash(git log:*)",
     "Bash(git status:*)",
-    "Bash(git show:*)",
-    "Bash(git branch:*)",
-    "Bash(git remote:*)",
+    "Bash(git remote show:*)",
+    "Bash(git remote get-url:*)",
     "Bash(git rev-parse:*)",
-    "Bash(git grep:*)",
     "Bash(git ls-tree:*)",
 
     "Bash(gh pr view:*)",
@@ -29,10 +25,7 @@
     "Bash(cat:*)",
     "Bash(head:*)",
     "Bash(tail:*)",
-    "Bash(bat:*)",
     "Bash(ls:*)",
-    "Bash(find:*)",
-    "Bash(fd:*)",
     "Bash(file:*)",
     "Bash(stat:*)",
     "Bash(readlink:*)",
@@ -41,18 +34,12 @@
     "Bash(dirname:*)",
 
     "Bash(grep:*)",
-    "Bash(rg:*)",
     "Bash(jq:*)",
-    "Bash(sed:*)",
-    "Bash(awk:*)",
-    "Bash(sort:*)",
-    "Bash(uniq:*)",
     "Bash(cut:*)",
     "Bash(tr:*)",
     "Bash(diff:*)",
     "Bash(wc:*)",
 
-    "Bash(env:*)",
     "Bash(printenv:*)",
     "Bash(pwd:*)",
     "Bash(ps:*)",
@@ -73,8 +60,28 @@
     "WebFetch(*)",
     "WebSearch(*)"
   ],
-  "deny": [
-    "Bash(sed -i:*)",
-    "Bash(sed --in-place:*)"
-  ]
+  "deny": [],
+  "retired": {
+    "allow": [
+      "Bash(env:*)",
+      "Bash(awk:*)",
+      "Bash(sed:*)",
+      "Bash(fd:*)",
+      "Bash(find:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(rg:*)",
+      "Bash(bat:*)",
+      "Bash(git branch:*)",
+      "Bash(git remote:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git grep:*)"
+    ],
+    "deny": [
+      "Bash(sed -i:*)",
+      "Bash(sed --in-place:*)"
+    ]
+  }
 }
