@@ -26,7 +26,6 @@
     "Bash(head:*)",
     "Bash(tail:*)",
     "Bash(ls:*)",
-    "Bash(file:*)",
     "Bash(stat:*)",
     "Bash(readlink:*)",
     "Bash(realpath:*)",
@@ -52,7 +51,6 @@
     "Bash(hostname:*)",
     "Bash(which:*)",
     "Bash(type:*)",
-    "Bash(tldr:*)",
 
     "Bash(echo:*)",
     "Bash(test:*)",
@@ -77,7 +75,9 @@
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "Bash(git show:*)",
-      "Bash(git grep:*)"
+      "Bash(git grep:*)",
+      "Bash(file:*)",
+      "Bash(tldr:*)"
     ],
     "deny": [
       "Bash(sed -i:*)",

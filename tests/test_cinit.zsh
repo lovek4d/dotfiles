@@ -8,6 +8,7 @@ typeset -a RETIRED_ALLOW=(
   'Bash(sort:*)' 'Bash(uniq:*)' 'Bash(rg:*)' 'Bash(bat:*)'
   'Bash(git branch:*)' 'Bash(git remote:*)' 'Bash(git diff:*)'
   'Bash(git log:*)' 'Bash(git show:*)' 'Bash(git grep:*)'
+  'Bash(file:*)' 'Bash(tldr:*)'
 )
 typeset -a RETIRED_DENY=('Bash(sed -i:*)' 'Bash(sed --in-place:*)')
 typeset -a OWNER_ALLOW=('Bash(kickflip board --site *)' 'Bash(make lint)')
