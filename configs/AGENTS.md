@@ -4,6 +4,8 @@
 a paragraph gets skimmed, answered "yes", or missed entirely. If you need
 something from me, it goes through the tool.
 
+On a kickflip board, questions go on the board, not through AskUserQuestion.
+
 - **One question per call.** Multiple at once is bewildering. Resolve dependent
   decisions in order.
 - **Recommend first.** Put your pick as option 1, suffixed `(Recommended)`.
@@ -15,25 +17,6 @@ something from me, it goes through the tool.
   single-select only.
 - **Blocking questions are last resort.** Do everything independent of the
   answer first, then ask.
-
-Preview example — two options, same question:
-
-```
-      option A                        option B
-  ┌──────────────┐               ┌──────────────┐
-  │  hook (sync) │               │  hook (bg)   │
-  └──────┬───────┘               └──────┬───────┘
-         │ blocks                       │ fire & forget
-         ▼                              ▼
-     [ tool runs ]                  [ tool runs ]
-```
-
-```zsh
-# A: blocking
-__notify "done" && exit 0
-# B: background
-__notify "done" &
-```
 
 ## Working With Me
 - "Why X?" / "do we need this?" asks for reasoning. Answer and stop; if the
